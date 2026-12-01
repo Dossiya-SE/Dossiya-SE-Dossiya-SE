@@ -1,10 +1,28 @@
-# Mathematics Research Ecosystem
+# Mathematics Research Ecosystem — From Mathematical Foundations to Computational Engineering Research
 
 ## Scientific abstract
 
-**Scope and maturity:** Mathematical foundations · research-platform prototype.
+**Scope and maturity:** Mathematical and computational engineering · evolving research platform.
 
-Organizes mathematical learning and research into twelve modules spanning definitions, models, derivations, reproduction, computation, visualization, verification, mathematical physics, and engineering applications. Differential geometry provides a common demonstrator and source-grounded foundation. The modular architecture is not evidence of a validated engineering application.
+The Mathematics Research Ecosystem provides a unified foundation for learning, deriving, implementing, verifying, and applying mathematics to scientific and engineering problems. Its twelve modules connect mathematical theory, computational methods, reproducible experiments, scientific visualization, and research development.
+
+The long-term objective is to develop rigorous mathematical models and computational methods for interconnected physical systems, with applications to sustainable and resilient engineering. Differential geometry is the first integrated demonstrator, not the boundary of the ecosystem.
+
+## Mathematical and computational research scope
+
+| Research domain | Scientific purpose |
+|---|---|
+| Mathematical foundations | Linear algebra, real analysis, calculus, discrete mathematics, topology, probability and statistics |
+| Dynamical systems and mathematical modeling | Ordinary and partial differential equations, stability, conservation laws, and interconnected system dynamics |
+| Numerical analysis and scientific computing | Discretization, numerical linear algebra, integration, convergence, error analysis, and reproducibility |
+| Inverse problems, statistical inference, and uncertainty quantification | Identifiability, parameter estimation, observation models, stochastic processes, and uncertainty propagation |
+| Optimization, control, and physics-informed learning | Constrained decisions, dynamical control, viability, and integration of physical structure with data-driven methods |
+| Differential and Riemannian geometry | Metrics, connections, curvature, geodesics, and justified geometric representations |
+| Mathematical physics and engineering applications | Transfer mathematical structures to physical models and test their relevance to engineering decisions |
+
+These domains define the **research programme**, not a claim that every method has already been implemented or mastered. The [mathematics mastery roadmap](05_mathematical_skills_development/MASTER_MATHEMATICS_ROADMAP.md) governs competency development. The current integrated computational benchmark is differential geometry; other domains require their own sources, mathematical specifications, implementations, and verification evidence.
+
+**Research boundary:** Mathematical correctness, numerical verification, and empirical validation remain distinct. Neither a successful benchmark nor a conceptual engineering example establishes real-world predictive validity.
 
 <p align="center">
   <img src="assets/mathematics-ecosystem-v4.svg" width="100%" alt="Adaptive Mathematics Research Ecosystem architecture" />
@@ -138,9 +156,9 @@ $$
 
 for computational research outputs.
 
-## Flagship demonstrator
+## First integrated demonstrator — differential geometry
 
-Version 1 uses differential geometry as the common thread across all twelve modules:
+Version 1 uses differential geometry as the first common thread across all twelve modules. It demonstrates the research architecture without restricting the future mathematical scope:
 
 - parametric surfaces and Riemannian metrics;
 - Christoffel symbols and geodesics;
