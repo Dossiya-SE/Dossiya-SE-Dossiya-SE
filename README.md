@@ -1,5 +1,11 @@
 # Mathematics Research Ecosystem
 
+## Scientific abstract
+
+**Scope and maturity:** Mathematical foundations · research-platform prototype.
+
+Organizes mathematical learning and research into twelve modules spanning definitions, models, derivations, reproduction, computation, visualization, verification, mathematical physics, and engineering applications. Differential geometry provides a common demonstrator and source-grounded foundation. The modular architecture is not evidence of a validated engineering application.
+
 <p align="center">
   <img src="assets/mathematics-ecosystem-v4.svg" width="100%" alt="Adaptive Mathematics Research Ecosystem architecture" />
 </p>
