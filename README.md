@@ -20,7 +20,7 @@ The long-term objective is to develop rigorous mathematical models and computati
 | Differential and Riemannian geometry | Metrics, connections, curvature, geodesics, and justified geometric representations |
 | Mathematical physics and engineering applications | Transfer mathematical structures to physical models and test their relevance to engineering decisions |
 
-These domains define the **research programme**, not a claim that every method has already been implemented or mastered. The [mathematics mastery roadmap](05_mathematical_skills_development/MASTER_MATHEMATICS_ROADMAP.md) governs competency development. The current integrated computational benchmark is differential geometry; other domains require their own sources, mathematical specifications, implementations, and verification evidence.
+These domains define the **research programme**, not a claim that every method has already been implemented or mastered. The [mathematics mastery roadmap](05_mathematical_skills_development/MASTER_MATHEMATICS_ROADMAP.md) governs competency development. Differential geometry remains the first integrated benchmark. The core mathematics programme adds explicitly bounded synthetic reference problems across the broader research scope. Further development requires independent sources, mathematical specifications, and appropriate verification evidence.
 
 **Research boundary:** Mathematical correctness, numerical verification, and empirical validation remain distinct. Neither a successful benchmark nor a conceptual engineering example establishes real-world predictive validity.
 
@@ -51,18 +51,26 @@ $$
 
 ## Modules
 
-1. `01_mathematics_foundations/`
-2. `02_mathematical_models/`
-3. `03_mathematical_examples/`
-4. `04_mathematical_reproductions/`
-5. `05_mathematical_skills_development/`
-6. `06_mathematical_visualization_art/`
-7. `07_mathematical_computing/`
-8. `08_mathematical_verification/`
-9. `09_mathematical_physics/`
-10. `10_mathematical_engineering_applications/`
-11. `11_mathematics_literature_atlas/`
-12. `12_mathematics_research_lab/`
+| Module | Unique scientific responsibility | Technical entry point |
+|---|---|---|
+| [Mathematical foundations](01_mathematics_foundations/README.md) | Define mathematical objects, domains, assumptions, and derivations. | [Existing entry point](01_mathematics_foundations/differential_geometry/README.md) |
+| [Mathematical models](02_mathematical_models/README.md) | Specify equations, parameters, state spaces, and admissible constraints. | [Existing entry point](02_mathematical_models/manifold_viability/README.md) |
+| [Mathematical examples](03_mathematical_examples/README.md) | Provide worked and executable examples separate from proof and verification. | [Existing entry point](03_mathematical_examples/differential_geometry/torus_geometry.py) |
+| [Mathematical reproductions](04_mathematical_reproductions/README.md) | Compare independent computations with source or analytical reference results. | [Existing entry point](04_mathematical_reproductions/gauss_bonnet/README.md) |
+| [Mathematical skills development](05_mathematical_skills_development/README.md) | Track competency and prerequisites without inferring mastery from exposure. | [Existing entry point](05_mathematical_skills_development/MASTER_MATHEMATICS_ROADMAP.md) |
+| [Mathematical visualization and art](06_mathematical_visualization_art/README.md) | Communicate declared mathematical objects without upgrading evidence status. | [Existing entry point](06_mathematical_visualization_art/PROFILE_PRESENTATION_BRIDGE_V3.md) |
+| [Mathematical computing](07_mathematical_computing/README.md) | Implement reproducible numerical and symbolic algorithms. | [Existing entry point](07_mathematical_computing/README.md) |
+| [Mathematical verification](08_mathematical_verification/README.md) | Check independent reference values, convergence, constraints, and invariants. | [Existing entry point](08_mathematical_verification/README.md) |
+| [Mathematical physics](09_mathematical_physics/README.md) | Derive physical interpretations only from stated governing assumptions. | [Existing entry point](09_mathematical_physics/geometric_mechanics/README.md) |
+| [Mathematical engineering applications](10_mathematical_engineering_applications/README.md) | Translate mathematical models into explicitly bounded engineering questions. | [Existing entry point](10_mathematical_engineering_applications/infrastructure_viability/README.md) |
+| [Mathematics literature atlas](11_mathematics_literature_atlas/README.md) | Record source provenance and distinguish derivations from extensions. | [Existing entry point](11_mathematics_literature_atlas/PROVENANCE.md) |
+| [Mathematics research laboratory](12_mathematics_research_lab/README.md) | Register experiments, falsification criteria, and open research questions. | [Existing entry point](12_mathematics_research_lab/EXPERIMENTS.md) |
+
+## Core mathematics benchmark programme — V1
+
+[Benchmark specifications and limitations](12_mathematics_research_lab/CORE_BENCHMARK_PROGRAMME.md) · [Executable reference implementation](07_mathematical_computing/python/core_benchmarks.py) · [Verification tests](08_mathematical_verification/tests/test_core_benchmarks.py)
+
+The programme adds eight synthetic benchmark families: SVD and conditioning; Lyapunov stability; numerical ODE convergence and conservation; inverse-problem identifiability; Gaussian inference and filtering; uncertainty propagation; constrained optimization and control; and physics-constrained estimation. They share transparent reference solutions and explicit assumptions. These are verification fixtures, not thesis results, personal mastery claims, trained PINNs, or empirical validation. CI status must be read from the actual commit checks.
 
 ## Primary differential-geometry foundation
 
