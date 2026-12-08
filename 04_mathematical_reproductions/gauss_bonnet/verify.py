@@ -5,6 +5,8 @@ import math
 
 
 def midpoint_integral_2d(f, a, b, c, d, n=800):
+    if isinstance(n, bool) or not isinstance(n, int) or n < 1:
+        raise ValueError("n must be a positive integer.")
     du = (b - a) / n
     dv = (d - c) / n
     total = 0.0
@@ -37,6 +39,19 @@ def torus_gauss_bonnet(R=2.0, r=0.75, n=500):
         integrand, 0.0, 2.0 * math.pi, 0.0, 2.0 * math.pi, n=n
     )
     return val, abs(val)
+
+
+def torus_signed_curvature_integrals(R=2.0, r=0.75, n=120):
+    """Integrate the positive and negative curvature regions separately."""
+    if not (math.isfinite(R) and math.isfinite(r) and R > r > 0):
+        raise ValueError("Require finite R > r > 0.")
+    def integrand(u, v):
+        a = R + r * math.cos(v)
+        return (math.cos(v) / (r * a)) * (r * a)
+    return (
+        midpoint_integral_2d(integrand, 0, 2*math.pi, -math.pi/2, math.pi/2, n),
+        midpoint_integral_2d(integrand, 0, 2*math.pi, math.pi/2, 3*math.pi/2, n),
+    )
 
 
 if __name__ == "__main__":
