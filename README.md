@@ -28,11 +28,7 @@ These domains define the **research programme**, not a claim that every method h
   <img src="assets/mathematics-ecosystem-v4.svg" width="100%" alt="Adaptive Mathematics Research Ecosystem architecture" />
 </p>
 
-This repository is the executable bootstrap and integration reference for the Dossiya-SE Mathematics Research Ecosystem.
-
-It is organized as a monorepo prototype with twelve bounded modules. Each module has a distinct research responsibility and an internal contract designed to remain stable if the module is later separated into its own repository.
-
-The top visual is a single adaptive SVG: it preserves mathematical content and evidence status while switching contrast and semantic color tokens with the viewer's light/dark system preference.
+The monorepo prototype has twelve bounded modules with distinct research responsibilities and interfaces.
 
 ### Deterministic structural-reveal animation
 
