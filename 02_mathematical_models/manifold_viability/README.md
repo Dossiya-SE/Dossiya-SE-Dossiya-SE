@@ -1,14 +1,12 @@
 # Manifold-constrained viability model
 
-This module demonstrates how differential geometry can become part of an engineering model rather than decoration.
-
 Let $x(t)\in\mathcal M$ denote infrastructure state and let
 
 $$
 \dot x = f(x,z,\xi,u,t)
 $$
 
-with interface state $z$, climate forcing $\xi$, and control $u$.
+with interface state $z$, climate forcing $\xi$, and control $u$. The vector field must be tangent to $\mathcal M$ at each admissible state; a viable trajectory is not guaranteed to exist.
 
 Define the sustainable-equitable viable set
 
@@ -29,4 +27,4 @@ $$
 \sqrt{\dot\gamma(t)^\top g(\gamma(t))\dot\gamma(t)}\,dt.
 $$
 
-This creates a rigorous bridge among viability theory, dynamic interfaces, optimal recovery, and differential geometry. The metric must be scientifically defined from model quantities; it must not be introduced only for visual effect.
+The metric must be positive definite on tangent vectors and justified by model quantities. The functional measures Riemannian path length, not necessarily physical recovery cost. Equating length minimization with a service-recovery optimum requires a separately justified objective and admissible dynamics. This is a proposed formulation, not an empirically validated model.
