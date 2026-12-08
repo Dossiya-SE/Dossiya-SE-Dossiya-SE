@@ -2,6 +2,7 @@ import sys
 from pathlib import Path
 
 import sympy as sp
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -96,6 +97,46 @@ def test_connection_transformation_cartesian_to_polar_includes_inhomogeneous_ter
             for j in range(2):
                 residual = gamma_from_transform[k][i][j] - gamma_polar[k][i][j]
                 assert sp.simplify(sp.expand_trig(residual)) == 0
+
+
+def test_connection_transformation_with_overlapping_coordinate_symbols():
+    from geometry import transform_christoffel
+
+    r, theta = sp.symbols("r theta", positive=True, real=True)
+    old = MetricChart((r, theta), sp.diag(1, r**2))
+    new = MetricChart((r, theta), sp.diag(theta**2, 1))
+    transformed = transform_christoffel(
+        levi_civita_christoffel(old), (r, theta), (theta, r), (r, theta)
+    )
+    expected = levi_civita_christoffel(new)
+    assert all(
+        sp.simplify(transformed[k][i][j] - expected[k][i][j]) == 0
+        for k in range(2) for i in range(2) for j in range(2)
+    )
+
+
+def test_metric_requires_distinct_symbolic_coordinates():
+    x = sp.Symbol("x")
+    for coords in [(x, x), (x, x + 1)]:
+        with pytest.raises(ValueError, match="distinct symbols"):
+            MetricChart(coords, sp.eye(2))
+
+
+def test_finite_difference_rejects_invalid_metric_stencil():
+    import numpy as np
+    from geometry import finite_difference_christoffel
+
+    for metric_fn in (
+        lambda q: np.diag([1.0, -1.0]),
+        lambda q: np.array([[1.0, 1.0], [0.0, 1.0]]),
+        lambda q: np.diag([1.0, np.nan]),
+        lambda q: np.diag([1.0, q[0]]),
+    ):
+        with pytest.raises(ValueError):
+            finite_difference_christoffel(metric_fn, [0.5, 0.0], step=1.0)
+    for step in (0.0, float("nan"), float("inf")):
+        with pytest.raises(ValueError):
+            finite_difference_christoffel(lambda q: np.eye(2), [0, 0], step=step)
 
 
 def test_symbolic_and_finite_difference_christoffel_agree_on_sphere_point():
