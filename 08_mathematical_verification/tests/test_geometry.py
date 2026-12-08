@@ -70,3 +70,32 @@ def test_sphere_midpoint_second_order_convergence():
     errors = [gb_mod.sphere_gauss_bonnet(n=n)[1] for n in (30, 60, 120)]
     orders = [math.log(a / b, 2) for a, b in zip(errors, errors[1:])]
     assert all(1.99 < p < 2.01 for p in orders)
+
+def test_midpoint_sphere_matches_closed_finite_sum():
+    for n in (8, 30, 60, 120):
+        val, _ = gb_mod.sphere_gauss_bonnet(n=n)
+        expected = 2*math.pi*(math.pi/n)/math.sin(math.pi/(2*n))
+        assert math.isclose(val, expected, rel_tol=1e-12)
+
+
+def test_torus_signed_integrals_not_only_cancellation():
+    for R, r in ((2.0, .75), (3.0, 1.0)):
+        pos, neg = gb_mod.torus_signed_curvature_integrals(R, r, n=120)
+        # Exact signed region midpoint sum; its limit is +/-4*pi.
+        target = 2*math.pi*(math.pi/120)/math.sin(math.pi/240)
+        assert math.isclose(pos, target, rel_tol=1e-12)
+        assert math.isclose(neg, -target, rel_tol=1e-12)
+        assert abs(pos-4*math.pi) < 4e-4
+
+
+def test_torus_figure_analytic_scale_and_render(tmp_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    art = load("06_mathematical_visualization_art/differential_geometry/curvature_art.py", "curvature_art")
+    t = torus_mod.Torus(2.0, .75)
+    assert art.curvature_limits(2.0, .75) == (
+        t.gaussian_curvature(math.pi), t.gaussian_curvature(0.0)
+    )
+    output = tmp_path / "torus.png"
+    art.render_torus(nu=17, nv=12, output=output)
+    assert output.read_bytes().startswith(b"\x89PNG\r\n\x1a\n")

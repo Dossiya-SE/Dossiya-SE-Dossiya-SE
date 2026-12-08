@@ -65,3 +65,13 @@ def test_physics_constrained_estimation():
     assert r["physics_residual"]<1e-12
     assert r["normal_equation_residual"]<1e-12
     assert abs(r["data_squared_error"]-.8)<1e-12
+
+def test_cn_against_independent_modal_solution():
+    # For each eigenmode -lambda, CN multiplies by (1-h*lambda/2)/(1+h*lambda/2).
+    for n in (16, 32, 64, 128):
+        q1 = ((1-1/(2*n))/(1+1/(2*n)))**n
+        q3 = ((1-3/(2*n))/(1+3/(2*n)))**n
+        expected = np.array([q1+q3, q1-q3])/2
+        a = np.array([[-2., 1.], [1., -2.]])
+        actual = b._cn(a, np.array([1., 0.]), n)
+        assert np.allclose(actual, expected, rtol=1e-12, atol=1e-14)
