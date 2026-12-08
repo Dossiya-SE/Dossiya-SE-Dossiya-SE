@@ -123,7 +123,7 @@ def transform_christoffel(
                         * (
                             sp.diff(old_map[a], new_coordinates[i], new_coordinates[j])
                             + sum(
-                                sp.sympify(old_gamma[a][b][c]).subs(subs)
+                                sp.sympify(old_gamma[a][b][c]).subs(subs, simultaneous=True)
                                 * jac[b, i]
                                 * jac[c, j]
                                 for b in range(n)

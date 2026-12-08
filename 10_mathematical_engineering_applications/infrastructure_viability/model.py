@@ -41,15 +41,19 @@ def is_viable(x, component_floor=0.35, mean_floor=0.55):
 
 
 def simulate_reference(t_end=12.0, h=0.01):
-    if h <= 0 or t_end <= 0:
-        raise ValueError("Require positive h and t_end.")
+    if not (math.isfinite(h) and math.isfinite(t_end) and h > 0 and t_end > 0):
+        raise ValueError("Require finite positive h and t_end.")
     t = 0.0
     x = (0.92, 0.88, 0.82, 0.80)
     ts, xs = [t], [x]
-    n = round(t_end / h)
-    for _ in range(n):
-        x = rk4_step(t, x, h)
-        t += h
+    n = math.ceil(t_end / h)
+    for k in range(1, n + 1):
+        t_next = t_end if k == n else min(k * h, t_end)
+        dt = t_next - t
+        if dt <= 0:
+            continue
+        x = rk4_step(t, x, dt)
+        t = t_next
         ts.append(t)
         xs.append(x)
     return ts, xs
@@ -57,6 +61,6 @@ def simulate_reference(t_end=12.0, h=0.01):
 
 if __name__ == "__main__":
     ts, xs = simulate_reference()
-    viable_fraction = sum(map(is_viable, xs)) / len(xs)
+    sampled_viable_fraction = sum(map(is_viable, xs)) / len(xs)
     print("minimum components =", tuple(min(x[i] for x in xs) for i in range(4)))
-    print("viable_fraction =", viable_fraction)
+    print("sampled_viable_fraction =", sampled_viable_fraction)

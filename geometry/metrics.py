@@ -34,6 +34,8 @@ class MetricChart:
         g = sp.ImmutableMatrix(metric)
         if not coords:
             raise ValueError("At least one coordinate is required.")
+        if any(not isinstance(q, sp.Symbol) for q in coords) or len(set(coords)) != len(coords):
+            raise ValueError("Coordinates must be distinct symbols.")
         if g.rows != g.cols or g.rows != len(coords):
             raise ValueError("Metric must be square with size equal to coordinate count.")
         if any(sp.simplify(g[i, j] - g[j, i]) != 0 for i in range(g.rows) for j in range(g.cols)):
