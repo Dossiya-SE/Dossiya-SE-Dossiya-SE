@@ -54,3 +54,19 @@ def test_engineering_state_stays_bounded_for_reference_case():
     ts, xs = eng_mod.simulate_reference(t_end=12.0, h=0.02)
     assert len(ts) == len(xs)
     assert all(0.0 <= xi <= 1.2 for x in xs for xi in x)
+
+
+def test_reference_integrator_reaches_requested_horizon():
+    for horizon, step in [(1.0, 0.3), (0.1, 1.0), (1.0, 0.6), (1.0, 0.25)]:
+        ts, xs = eng_mod.simulate_reference(t_end=horizon, h=step)
+        assert ts[-1] == horizon
+        assert len(ts) == len(xs)
+        assert all(0 < b - a <= step + 1e-14 for a, b in zip(ts, ts[1:]))
+        expected = eng_mod.rk4_step(ts[-2], xs[-2], ts[-1] - ts[-2])
+        assert xs[-1] == expected
+
+
+def test_sphere_midpoint_second_order_convergence():
+    errors = [gb_mod.sphere_gauss_bonnet(n=n)[1] for n in (30, 60, 120)]
+    orders = [math.log(a / b, 2) for a, b in zip(errors, errors[1:])]
+    assert all(1.99 < p < 2.01 for p in orders)
